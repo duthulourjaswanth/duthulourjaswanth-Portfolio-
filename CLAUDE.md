@@ -41,7 +41,7 @@ Lightbox: any element with `data-lb="<type>" data-i="<index>"` opens `#lb`; add 
 
 ## Conventions
 
-- **Palette:** light only (dark theme is disabled via `data-theme=off`). White plus a friendly orange: `--hot:#ff8a3d; --deep:#f26419; --red:#ef6a1e; --ink:#3b2620`. No black backgrounds, don't overuse orange.
+- **Palette:** light only (dark theme is disabled via `data-theme=off`). Navy ink plus one orange accent: `--ink:#1e2a3a` (text), `--mute:#5b6675`, `--deep:#f26419` (buttons, highlights), `--red:#c2410c` (orange text and links), `--hot:#ff8a3d`, `--paper:#fff`, `--warm:#fff8f2`, `--line:#ece6e0`. Full orange bands (`.hot`) only for the hero, contact and subpage heroes/CTAs; other sections use white or `.warm`. No black backgrounds, don't overuse orange.
 - **Images:** convert to WebP with Pillow (q ~82–92). Keep originals out of the repo. Transparent cut-outs (product packs) were made with `rembg` (isnet-general-use) and saved as WebP with alpha.
 - **Video:** H.264 MP4, `-movflags +faststart`, 720p (`scale=1280:-2`, `-preset veryfast -crf 24`), poster frame as WebP. GIF-style clips: `muted loop playsinline`, play when in view.
 - **Copy:** plain, specific, first person; no made-up stats. Use the real logo of every tool/brand (Iconify `logos`, simple-icons, devicon).
