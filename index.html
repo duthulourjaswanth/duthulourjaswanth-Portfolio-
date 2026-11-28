@@ -1571,9 +1571,10 @@ footer .ico{width:42px;height:42px}
       <div class="sp-in">
         <span class="kicker"><b></b>Graphic design: Canva and Adobe</span>
         <h1 id="dz-title">Design work</h1>
-        <p class="lede">Social media creatives, carousels and company profiles I design in Canva and Adobe, for brands across FMCG, SaaS, real estate, manufacturing and more.</p>
+        <p class="lede">Social media creatives, video ads, carousels and company profiles I design in Canva and Adobe, for brands across FMCG, SaaS, real estate, manufacturing and more.</p>
         <div class="dz-jump">
           <a class="btn pri mag" href="#dz-static" data-jump>Static images</a>
+          <a class="btn gl mag" href="#dz-videos" data-jump>Videos</a>
           <a class="btn gl mag" href="#dz-carousels" data-jump>Carousels</a>
           <a class="btn gl mag" href="#dz-profiles" data-jump>Company profiles</a>
         </div>
@@ -1595,8 +1596,21 @@ footer .ico{width:42px;height:42px}
   <section class="band dz-sec" id="dz-static">
     <div class="wrap">
       <div class="dz-head"><h2>Static images</h2><span class="dz-count" id="dz-n-static"></span></div>
-      <p class="sp-p">Single-image posts and ads for social media.</p>
+      <p class="sp-p">Single-image posts, ads and product shots for social media and print.</p>
+      <h3 class="mf-sub">Modern Food: ads and banners</h3>
+      <div class="dz-grid" id="dz-g-mfads"></div>
+      <h3 class="mf-sub">Modern Food: product shots</h3>
+      <div class="dz-grid" id="dz-g-mfshots"></div>
+      <h3 class="mf-sub">Vooki: social posts</h3>
       <div class="dz-grid" id="dz-g-static"></div>
+    </div>
+  </section>
+
+  <section class="band dz-sec" id="dz-videos" style="padding-top:0">
+    <div class="wrap">
+      <div class="dz-head"><h2>Videos</h2><span class="dz-count" id="dz-n-videos"></span></div>
+      <p class="sp-p">Video ads I produced for Modern Food's Meta campaigns and social channels. Tap to play with sound.</p>
+      <div class="mfv-grid" id="dz-g-videos"></div>
     </div>
   </section>
 
@@ -1886,14 +1900,16 @@ document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e
 const MF_ADS=[['mf04','Dubai Pofak ad: Make every bite extraordinary'],['mf16','Heritage snacks trial offer for retailers'],['mf17','B2B ad: What if snacks sold themselves?'],['mf14','The Dubai snack people remember'],['mf15','Papy Snacks: trusted by retail and foodservice'],['mf03','Timeless Crunch print banner, 140 x 130 cm']];
 const MF_SHOTS=[['mf12','Papy Snacks product shot'],['mf05','Chipstix product shot'],['mf08','Dubai Bites product shot'],['mf09','Dubai Pofak outdoor shot'],['mf02','Dubai Pofak lifestyle shot'],['mf11','Papy Snacks pour shot'],['mf06','Chipstix pour shot'],['mf07','Dubai Bites pour shot'],['mf13','The full Modern Food range'],['mf01','Dubai Pofak kitchen scene'],['mf10','Dubai Pofak kitchen scene, wide']];
 const mfGal=(list,g)=>list.map(([k,a],i)=>`<button class="dz-item" data-lb="m" data-g="${g}" data-i="${i}" aria-label="View ${a}"><img src="img/mf/${k}-s.webp" alt="${a}" loading="lazy" onload="this.classList.add('ld')"></button>`).join('');
-$('#mf-g-ads').innerHTML=mfGal(MF_ADS,'a');$('#mf-g-shots').innerHTML=mfGal(MF_SHOTS,'s');
+$('#mf-g-ads').innerHTML=$('#dz-g-mfads').innerHTML=mfGal(MF_ADS,'a');$('#mf-g-shots').innerHTML=$('#dz-g-mfshots').innerHTML=mfGal(MF_SHOTS,'s');
+$('#dz-n-static').textContent=pl(DESIGN.statics.length+MF_ADS.length+MF_SHOTS.length,'design');
 /* Modern Food videos: add entries as [file-stem, title, length, aspect] — files live in img/mf/video/ (stem.mp4 + stem-poster.webp) */
 const MF_VIDEOS=[['dubai-pofak-ad','Dubai Pofak ad','35s','16/9'],['dubai-pofak-short-ad','Dubai Pofak, cheesy crunch','18s','16/9'],['chipstix-ad','Chipstix ad','13s','16/9'],['dubai-bites-ad','Dubai Bites ad','12s','16/9']];
-(()=>{const g=$('#mf-g-videos');if(!g)return;
+const mfVids=(g,cnt)=>{if(!g)return;
 g.classList.toggle('two',MF_VIDEOS.length>1);
 g.innerHTML=MF_VIDEOS.map(([k,t,d,ar])=>`<figure class="mfv-card" style="--ar:${ar}"><video controls playsinline preload="none" poster="img/mf/video/${k}-poster.webp" aria-label="${t}"><source src="img/mf/video/${k}.mp4" type="video/mp4"></video><figcaption>${t}<span>${d}</span></figcaption></figure>`).join('');
-$('#mf-v-count').textContent=MF_VIDEOS.length+(MF_VIDEOS.length>1?' videos':' video');
-g.addEventListener('play',e=>{g.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true)})();
+cnt.textContent=MF_VIDEOS.length+(MF_VIDEOS.length>1?' videos':' video');
+g.addEventListener('play',e=>{g.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true)};
+mfVids($('#mf-g-videos'),$('#mf-v-count'));mfVids($('#dz-g-videos'),$('#dz-n-videos'));
 /* lightbox */
 let lbList=[],lbI=0,lbCap='';const lb=$('#lb'),lbImg=$('#lb-img');
 const lbShow=()=>{lbImg.src=lbList[lbI].src;lbImg.alt=lbList[lbI].alt||'';$('#lb-cap').textContent=(lbList[lbI].cap||'')+(lbList.length>1?`  ${lbI+1} / ${lbList.length}`:'');$('#lb-p').hidden=$('#lb-n').hidden=lbList.length<2};
@@ -2017,7 +2033,7 @@ gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$
 
 /* mobile helpers: rails with dots, accordions, read more */
 (()=>{const mq=matchMedia('(max-width:640px)');
- const RAILS=['#logos','.webs','#kits','.contrib','#mf-prods','#mf-g-videos','#vk-g-posts','#mf-g-ads','#mf-g-shots','#dz-g-static','.dz-profs','.fbd-row'];
+ const RAILS=['#logos','.webs','#kits','.contrib','#mf-prods','#mf-g-videos','#vk-g-posts','#mf-g-ads','#mf-g-shots','#dz-g-mfads','#dz-g-mfshots','#dz-g-videos','#dz-g-static','.dz-profs','.fbd-row'];
  const SMALL=['#mf-prods'];
  const els=[];RAILS.forEach(q=>document.querySelectorAll(q).forEach(e=>{if(!els.includes(e))els.push(e)}));
  els.forEach(el=>{const dots=document.createElement('div');dots.className='rail-dots';dots.setAttribute('aria-hidden','true');el.after(dots);
