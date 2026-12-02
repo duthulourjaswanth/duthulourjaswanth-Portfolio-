@@ -601,6 +601,8 @@ a{color:inherit}
 .mfv-card figcaption{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;font-size:14px;color:var(--text)}
 .mfv-card figcaption span{color:var(--mute);font-size:13px}
 @media(min-width:900px){.mfv-grid.two{grid-template-columns:1fr 1fr}}
+.vkv-grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(240px,340px));align-items:start;margin-top:24px}
+.mf-sub+.mfv-grid{margin-top:16px}
 @media(hover:hover){.dz-item:hover{transform:translateY(-4px)}}
 .dz-cars,.dz-profs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-top:24px}
 .dz-car{border-radius:22px;padding:10px}
@@ -1428,6 +1430,14 @@ footer .ico{width:42px;height:42px}
     </div>
   </section>
 
+  <section class="band" style="padding-top:0" id="vk-videos">
+    <div class="wrap">
+      <div class="dz-head"><h2>Videos</h2><span class="dz-count" id="vk-v-count"></span></div>
+      <p class="sp-p">Promotional videos for Vooki's social channels: a product showcase of the full eco-friendly range, and an entertaining short that turns everyday cleaning struggles into a reason to switch. Tap to play with sound.</p>
+      <div class="vkv-grid" id="vk-g-videos"></div>
+    </div>
+  </section>
+
   <section class="band" style="padding-top:0">
     <div class="wrap glass panel">
       <h2>My contribution</h2>
@@ -1618,8 +1628,11 @@ footer .ico{width:42px;height:42px}
   <section class="band dz-sec" id="dz-videos" style="padding-top:0">
     <div class="wrap">
       <div class="dz-head"><h2>Videos</h2><span class="dz-count" id="dz-n-videos"></span></div>
-      <p class="sp-p">Video ads I produced for Modern Food's Meta campaigns and social channels. Tap to play with sound.</p>
+      <p class="sp-p">Video ads and promotional videos I produced for brand campaigns and social channels. Tap to play with sound.</p>
+      <h3 class="mf-sub">Modern Food</h3>
       <div class="mfv-grid" id="dz-g-videos"></div>
+      <h3 class="mf-sub">Vooki</h3>
+      <div class="vkv-grid" id="dz-g-vkvideos"></div>
     </div>
   </section>
 
@@ -1915,12 +1928,15 @@ $('#mf-g-ads').innerHTML=$('#dz-g-mfads').innerHTML=mfGal(MF_ADS,'a');$('#mf-g-s
 $('#dz-n-static').textContent=pl(DESIGN.statics.length+MF_ADS.length+MF_SHOTS.length,'design');
 /* Modern Food videos: add entries as [file-stem, title, length, aspect] — files live in img/mf/video/ (stem.mp4 + stem-poster.webp) */
 const MF_VIDEOS=[['dubai-pofak-ad','Dubai Pofak ad','35s','16/9'],['dubai-pofak-short-ad','Dubai Pofak, cheesy crunch','18s','16/9'],['chipstix-ad','Chipstix ad','13s','16/9'],['dubai-bites-ad','Dubai Bites ad','12s','16/9']];
-const mfVids=(g,cnt)=>{if(!g)return;
-g.classList.toggle('two',MF_VIDEOS.length>1);
-g.innerHTML=MF_VIDEOS.map(([k,t,d,ar])=>`<figure class="mfv-card" style="--ar:${ar}"><video controls playsinline preload="none" poster="img/mf/video/${k}-poster.webp" aria-label="${t}"><source src="img/mf/video/${k}.mp4" type="video/mp4"></video><figcaption>${t}<span>${d}</span></figcaption></figure>`).join('');
-cnt.textContent=MF_VIDEOS.length+(MF_VIDEOS.length>1?' videos':' video');
+/* Vooki videos: [file-stem, title, length, aspect] — files live in img/vooki/video/ */
+const VK_VIDEOS=[['vooki-promo','Vooki promotional video','1:43','1/1'],['vooki-entertainment-promo','Vooki entertainment promotion video','0:47','9/16']];
+const mfVids=(g,cnt,L=MF_VIDEOS,dir='img/mf/video')=>{if(!g)return;
+if(g.classList.contains('mfv-grid'))g.classList.toggle('two',L.length>1);
+g.innerHTML=L.map(([k,t,d,ar])=>`<figure class="mfv-card" style="--ar:${ar}"><video controls playsinline preload="none" poster="${dir}/${k}-poster.webp" aria-label="${t}"><source src="${dir}/${k}.mp4" type="video/mp4"></video><figcaption>${t}<span>${d}</span></figcaption></figure>`).join('');
+if(cnt)cnt.textContent=L.length+(L.length>1?' videos':' video');
 g.addEventListener('play',e=>{g.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true)};
-mfVids($('#mf-g-videos'),$('#mf-v-count'));mfVids($('#dz-g-videos'),$('#dz-n-videos'));
+mfVids($('#mf-g-videos'),$('#mf-v-count'));mfVids($('#dz-g-videos'));mfVids($('#dz-g-vkvideos'),null,VK_VIDEOS,'img/vooki/video');mfVids($('#vk-g-videos'),$('#vk-v-count'),VK_VIDEOS,'img/vooki/video');
+$('#dz-n-videos').textContent=pl(MF_VIDEOS.length+VK_VIDEOS.length,'video');
 /* lightbox */
 let lbList=[],lbI=0,lbCap='';const lb=$('#lb'),lbImg=$('#lb-img');
 const lbShow=()=>{lbImg.src=lbList[lbI].src;lbImg.alt=lbList[lbI].alt||'';$('#lb-cap').textContent=(lbList[lbI].cap||'')+(lbList.length>1?`  ${lbI+1} / ${lbList.length}`:'');$('#lb-p').hidden=$('#lb-n').hidden=lbList.length<2};
@@ -1960,7 +1976,7 @@ const FB_DAILY=[70,18,3,4,3,3,3,4,4,3,5,29,49,53,43,8,4,3,7,9,8,7,4,75,75,21,2,3
 const VK_STATICS=[['toddler-spotlight','Product spotlight','Your toddler\'s safety, our priority: chemical-free, organic and eco-friendly cleaning.'],['poll-time','Poll post','An interactive poll asking followers what matters most when choosing cleaning products.']];
 $('#vk-g-posts').innerHTML=`<figure class="vk-post"><div class="m gif"><video src="img/vooki/toddler-gif.mp4" poster="img/vooki/toddler-gif-poster.webp" muted loop playsinline preload="none" aria-label="Toddler vs Vooki GIF"></video><span class="vk-badge">GIF</span></div><figcaption><b>Toddler vs Vooki</b><span>A relatable meme GIF: the toddler's wall art, the panicked parent, and Vooki to the rescue.</span></figcaption></figure>`+VK_STATICS.map(([k,t,d],i)=>`<figure class="vk-post"><button class="m" data-lb="v" data-i="${i}" aria-label="View ${t}"><img src="img/vooki/${k}.webp" alt="Vooki ${t}" loading="lazy"><span class="vk-badge">STATIC</span></button><figcaption><b>${t}</b><span>${d}</span></figcaption></figure>`).join('');
 {const v=$('#vk-g-posts video');new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&openPage===pages.vooki){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.35}).observe(v)}
-let vkT=[];const vkClear=()=>{vkT.forEach(clearTimeout);vkT=[];const v=document.querySelector('#vk-g-posts video');v&&v.pause()};
+let vkT=[];const vkClear=()=>{vkT.forEach(clearTimeout);vkT=[];document.querySelectorAll('#sp-vooki video').forEach(v=>v.pause())};
 const runVk=()=>{vkClear();const tr=$('#vk-track'),dots=[...$('#vk-dots').children],n=$('#vk-n'),h=$('#vk-heart'),lk=$('#vk-lk'),N=dots.length;
  const go=k=>{tr.style.transform=`translateX(${-k*100}%)`;dots.forEach((d,j)=>d.classList.toggle('on',j===k));n.textContent=`${k+1}/${N}`};
  go(0);lk.classList.remove('on');if(reduce)return;
@@ -1974,7 +1990,7 @@ const runDz=()=>{const bd=$('#dz-board');dzClear();if(reduce){bd.className='dz-b
 const pages={findxpand:$('#sp-findxpand'),reachxpand:$('#sp-reachxpand'),personaxpand:$('#sp-personaxpand'),modernfood:$('#sp-modernfood'),insquad:$('#sp-insquad'),lamsa:$('#sp-lamsa'),nfta:$('#sp-nfta'),design:$('#sp-design'),vooki:$('#sp-vooki')};let openPage=null,lastY=0;
 const route=()=>{const h=location.hash.slice(1),pg=pages[h];
  if(pg&&openPage!==pg){lastY=scrollY;pg.hidden=false;pg.scrollTop=0;document.body.style.overflow='hidden';requestAnimationFrame(()=>requestAnimationFrame(()=>pg.classList.add('open')));openPage=pg;fitAll();if(h==='findxpand')runMock();if(h==='reachxpand')runRxHero();if(h==='personaxpand')runPx();if(h==='modernfood')runMf();if(h==='insquad')runIq();if(h==='lamsa')runLm();if(h==='nfta')runNf();if(h==='design')runDz();if(h==='vooki')runVk();pg.querySelector('[data-close]').focus({preventScroll:true})}
- else if(!pg&&openPage){const p=openPage;openPage=null;p.classList.remove('open');document.body.style.overflow='';clearInterval(fxTimer);setTimeout(()=>{p.hidden=true},reduce?0:800);const t=h&&document.getElementById(h);if(t)t.scrollIntoView({behavior:'auto'})}};
+ else if(!pg&&openPage){const p=openPage;openPage=null;p.querySelectorAll('video').forEach(v=>v.pause());p.classList.remove('open');document.body.style.overflow='';clearInterval(fxTimer);setTimeout(()=>{p.hidden=true},reduce?0:800);const t=h&&document.getElementById(h);if(t)t.scrollIntoView({behavior:'auto'})}};
 document.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',e=>{const r=a.getBoundingClientRect(),pg=pages[a.dataset.open];pg.style.setProperty('--cx',r.left+r.width/2+'px');pg.style.setProperty('--cy',r.top+r.height/2+'px')}));
 addEventListener('hashchange',route);addEventListener('keydown',e=>{if(e.key==='Escape'&&openPage){const c=openPage.querySelector('[data-close]');location.hash=c?c.getAttribute('href').slice(1):'brands'}});route();
 const journey=[
@@ -2056,7 +2072,7 @@ gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$
 
 /* mobile helpers: rails with dots, accordions, read more */
 (()=>{const mq=matchMedia('(max-width:640px)');
- const RAILS=['#logos','.webs','#kits','.contrib','#mf-prods','#mf-g-videos','#vk-g-posts','#mf-g-ads','#mf-g-shots','#dz-g-mfads','#dz-g-mfshots','#dz-g-videos','#dz-g-static','.dz-profs','.fbd-row'];
+ const RAILS=['#logos','.webs','#kits','.contrib','#mf-prods','#mf-g-videos','#vk-g-posts','#mf-g-ads','#mf-g-shots','#dz-g-mfads','#dz-g-mfshots','#dz-g-videos','#dz-g-vkvideos','#vk-g-videos','#dz-g-static','.dz-profs','.fbd-row'];
  const SMALL=['#mf-prods'];
  const els=[];RAILS.forEach(q=>document.querySelectorAll(q).forEach(e=>{if(!els.includes(e))els.push(e)}));
  els.forEach(el=>{const dots=document.createElement('div');dots.className='rail-dots';dots.setAttribute('aria-hidden','true');el.after(dots);
