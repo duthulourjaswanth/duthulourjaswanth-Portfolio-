@@ -35,7 +35,7 @@ Routing lives in `const pages={...}` and `route()`. Each page can have a `runXx(
 | Modern Food creatives | `MF_ADS`, `MF_SHOTS` (files `img/mf/mfNN-s.webp` thumb + `-l.webp` large) |
 | Modern Food videos | `MF_VIDEOS` — `[file-stem, title, length, aspect]`, files in `img/mf/video/` (`stem.mp4` + `stem-poster.webp`) |
 | Modern Food Facebook dashboard | `#mf-results` markup + `FB_DAILY` (daily views in thousands, traced from Meta Business Suite) |
-| Vooki GIF/static posts | `VK_STATICS` + `#vk-g-posts` |
+| Vooki GIF/static posts | `VK_GIFS` (looping MP4s) + `VK_STATICS` → `#vk-g-posts` |
 | Vooki videos (Vooki page + Design page) | `VK_VIDEOS` — `[file-stem, title, length, aspect]`, files in `img/vooki/video/` |
 
 Lightbox: any element with `data-lb="<type>" data-i="<index>"` opens `#lb`; add new types in the delegated click handler (search `data-lb`).

@@ -634,8 +634,9 @@ a{color:inherit}
 .vk-dots{display:flex;gap:4px;margin-inline:auto;transform:translateX(-22px)}
 .vk-dots i{width:6px;height:6px;border-radius:50%;background:#c7c7c7;transition:background .3s}.vk-dots i.on{background:#0095f6}
 .vk-posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
-@media(max-width:860px){.vk-posts{grid-template-columns:1fr 1fr}.vk-posts .vk-post:first-child{grid-column:1/-1;max-width:520px}}
+@media(max-width:860px){.vk-posts{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.vk-posts{grid-template-columns:1fr}}
+.vk-ct{margin:26px 0 12px}.vk-ct:first-child{margin-top:20px}
 .vk-post{margin:0;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--chip);box-shadow:0 0 0 1px var(--hair),0 22px 44px -30px rgba(100,10,0,.5)}
 .vk-post .m{position:relative;display:block;width:100%;aspect-ratio:1;padding:0;border:0;background:#eee;cursor:zoom-in;overflow:hidden}
 .vk-post .m img,.vk-post .m video{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease-out)}
@@ -1416,16 +1417,16 @@ footer .ico{width:42px;height:42px}
 
   <section class="band" id="vk-carousels">
     <div class="wrap">
-      <div class="dz-head"><h2>Carousel</h2><span class="dz-count">7 slides</span></div>
-      <p class="sp-p">"5 Cleaning Tips for Busy Offices &amp; Hotels": a swipeable post that pairs each tip with the right Vooki product, from disinfecting high-touch spots to keeping floors shining, and ends with where to buy.</p>
+      <div class="dz-head"><h2>Carousels</h2><span class="dz-count">3 carousels</span></div>
+      <p class="sp-p">Swipeable posts that teach, persuade and myth-bust: cleaning tips paired with the right Vooki product, five reasons to switch to eco-friendly cleaning, and common myths about green cleaners answered with facts.</p>
       <div id="vk-g-car"></div>
     </div>
   </section>
 
   <section class="band" style="padding-top:0" id="vk-posts">
     <div class="wrap">
-      <div class="dz-head"><h2>GIF and static posts</h2><span class="dz-count">3 posts</span></div>
-      <p class="sp-p">Part of a 7-day content plan for Vooki: a funny toddler GIF, a product spotlight on safety for little ones, and an interactive poll to get followers talking.</p>
+      <div class="dz-head"><h2>GIF and static posts</h2><span class="dz-count">6 posts</span></div>
+      <p class="sp-p">From Vooki's 7-day content plans: meme GIFs, a product spotlight on safety for little ones, interactive polls to get followers talking, and a shareable quote of the day.</p>
       <div class="vk-posts" id="vk-g-posts"></div>
     </div>
   </section>
@@ -1890,10 +1891,14 @@ const runNf=()=>{const f=$('#nf-field'),h=$('#nf-h'),sv=$('#nf-save');nfClear();
 const DESIGN={
  statics:[      // {src:'img/design/x.jpg', alt:'', brand:''}
   {src:'img/vooki/toddler-spotlight.webp',alt:'Vooki product spotlight post',brand:'Vooki, product spotlight'},
-  {src:'img/vooki/poll-time.webp',alt:'Vooki poll post',brand:'Vooki, poll post'}
+  {src:'img/vooki/poll-time.webp',alt:'Vooki poll post',brand:'Vooki, poll post'},
+  {src:'img/vooki/poll-space.webp',alt:'Vooki poll: where do you spend the most time cleaning?',brand:'Vooki, poll post'},
+  {src:'img/vooki/quote.webp',alt:'Vooki quote of the day: Cleanliness is next to happiness',brand:'Vooki, quote post'}
  ],
  carousels:[    // {title:'', brand:'', slides:['img/design/a1.jpg', ...], ratio:'1/1'}
-  {title:'5 Cleaning Tips for Busy Offices & Hotels',brand:'Vooki, FMCG',ratio:'1/1',slides:Array.from({length:7},(_,i)=>`img/vooki/tips-${i+1}.webp`)}
+  {title:'5 Cleaning Tips for Busy Offices & Hotels',brand:'Vooki, FMCG',ratio:'1/1',slides:Array.from({length:7},(_,i)=>`img/vooki/tips-${i+1}.webp`)},
+  {title:'5 Reasons to Switch to Vooki',brand:'Vooki, FMCG',ratio:'1/1',slides:Array.from({length:7},(_,i)=>`img/vooki/switch-${i+1}.webp`)},
+  {title:'Myths About Eco-Friendly Cleaning, Busted',brand:'Vooki, FMCG',ratio:'1/1',slides:Array.from({length:5},(_,i)=>`img/vooki/myths-${i+1}.webp`)}
  ],
  profiles:[      // {title:'', brand:'', pages:['img/design/p1.jpg', ...], pdf:'optional.pdf', ratio:'16/9'}
   {title:'Modern Food company profile',brand:'Modern Food, FMCG',note:'Built on product vectors I created myself, not the ad photos.',ratio:'16/9',pages:Array.from({length:18},(_,i)=>`img/design/mf-profile/p${String(i+1).padStart(2,'0')}.webp`),pdf:'img/design/mf-profile/Modern-Food-Company-Profile.pdf'}
@@ -1911,7 +1916,7 @@ $('#dz-n-profiles').textContent=pl(DESIGN.profiles.length,'profile');
 $('#dz-g-static').outerHTML=DESIGN.statics.length?`<div class="dz-grid" id="dz-g-static">${DESIGN.statics.map((d,i)=>`<button class="dz-item" data-lb="s" data-i="${i}" aria-label="View ${esc(d.alt||'design')}"><img src="${esc(d.src)}" alt="${esc(d.alt)}" loading="lazy" onload="this.classList.add('ld')"></button>`).join('')}</div>`:empty('static designs');
 const carCard=(c,i,multi)=>`<div class="dz-car glass${multi?' multi':''}" style="--sr:${esc(c.ratio||'4/5')}"><div class="dz-strip">${c.slides.map((sl,j)=>`<button data-lb="c" data-i="${i}" data-j="${j}" aria-label="View slide ${j+1}"><img src="${esc(sl)}" alt="${esc(c.title)} slide ${j+1}" loading="lazy"></button>`).join('')}</div><div class="dz-cbar">${multi?`<span class="dz-dots">${c.slides.map((_,j)=>`<i${j?'':' class="on"'}></i>`).join('')}</span>`:`<b>${esc(c.title)}</b>`}<small>${c.slides.length} slides</small><button data-cs="-1" aria-label="Previous slide">&larr;</button><button data-cs="1" aria-label="Next slide">&rarr;</button></div></div>`;
 $('#dz-g-carousels').innerHTML=DESIGN.carousels.length?DESIGN.carousels.map((c,i)=>carCard(c,i)).join(''):'';
-{const m=$('#vk-g-car'),i=DESIGN.carousels.findIndex(c=>/vooki/i.test(c.brand));if(m&&i>-1)m.innerHTML=carCard(DESIGN.carousels[i],i,true)}
+{const m=$('#vk-g-car');if(m)m.innerHTML=DESIGN.carousels.map((c,i)=>/vooki/i.test(c.brand)?`<h3 class="mf-sub vk-ct">${esc(c.title)}</h3>`+carCard(c,i,true):'').join('')}
 document.querySelectorAll('.dz-car.multi .dz-strip').forEach(st=>st.addEventListener('scroll',()=>{const b=st.children,dots=st.parentNode.querySelectorAll('.dz-dots i');let k=0,best=1e9;[...b].forEach((x,j)=>{const d=Math.abs(x.offsetLeft-st.offsetLeft-st.scrollLeft);if(d<best){best=d;k=j}});if(st.scrollLeft+st.clientWidth>=st.scrollWidth-4)k=b.length-1;dots.forEach((d,j)=>d.classList.toggle('on',j===k))},{passive:true}));
 if(!DESIGN.carousels.length)$('#dz-g-carousels').outerHTML=empty('carousels');
 const profCard=(pf,i)=>`<div class="dz-pwrap"><button class="dz-prof glass" data-lb="p" data-i="${i}" style="--car:${esc(pf.ratio||'3/4')}"><span class="cov"><img src="${esc(pf.pages[0])}" alt="${esc(pf.title)} cover" loading="lazy"><span>${pf.pages.length} pages</span></span><b>${esc(pf.title)}</b><small>${esc(pf.brand)}</small>${pf.note?`<small class="pn">${esc(pf.note)}</small>`:''}</button>${pf.pdf&&/github\.io$/.test(location.hostname)?`<a class="dz-pdf" href="${esc(pf.pdf)}" download target="_blank" rel="noopener">Download PDF &darr;</a>`:''}</div>`;
@@ -1953,9 +1958,9 @@ $('#lb-x').addEventListener('click',lbClose);$('#lb-p').addEventListener('click'
 lb.addEventListener('click',e=>{if(e.target===lb)lbClose()});
 addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape'){lbClose();e.stopImmediatePropagation()}if(e.key==='ArrowRight')$('#lb-n').click();if(e.key==='ArrowLeft')$('#lb-p').click()},true);
 $('#vk-contrib').innerHTML=[
- ['Carousels','Designed swipeable carousels like "5 Cleaning Tips for Busy Offices & Hotels", pairing useful tips with the right product.'],
- ['Static images','Created static social posts that showcase the Vooki range with clear, on-brand visuals.'],
- ['GIFs','Made animated GIFs to bring products to life in the feed and stories.'],
+ ['Carousels','Designed three swipeable carousels: cleaning tips, reasons to switch to Vooki, and eco-cleaning myths busted, each tied to the right product.'],
+ ['Static images','Created product spotlights, polls and a quote post that showcase the Vooki range and get followers engaging.'],
+ ['GIFs and videos','Made meme GIFs and promotional videos that bring the products to life in the feed and stories.'],
  ['On-brand creatives','Kept every piece in Vooki\'s colours and eco-friendly message, with a link back to vooki.in.']].map(card).join('');
 {const tr=$('#vk-track'),dots=$('#vk-dots');const N=7;tr.innerHTML=Array.from({length:N},(_,i)=>`<img src="img/vooki/tips-${i+1}.webp" alt="" loading="lazy">`).join('');dots.innerHTML='<i class="on"></i>'+'<i></i>'.repeat(N-1)}
 /* Modern Food Facebook dashboard; daily views (thousands) traced from the Meta Business Suite chart */
@@ -1973,9 +1978,10 @@ const FB_DAILY=[70,18,3,4,3,3,3,4,4,3,5,29,49,53,43,8,4,3,7,9,8,7,4,75,75,21,2,3
  const box=$('#fbd'),fmt=(n,dec)=>n.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
  const count=()=>box.querySelectorAll('.fbd-kpi b').forEach(b=>{if(b.dataset.t){b.textContent=b.dataset.t;return}const to=+b.dataset.n,dec=String(to).includes('.')?1:0,suf=b.dataset.s||'';if(reduce){b.textContent=fmt(to,dec)+suf;return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1600),e=1-Math.pow(1-k,3);b.textContent=fmt(to*e,dec)+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
  new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){box.classList.add('in');count();o.disconnect()}}),{threshold:.25}).observe(box)}
-const VK_STATICS=[['toddler-spotlight','Product spotlight','Your toddler\'s safety, our priority: chemical-free, organic and eco-friendly cleaning.'],['poll-time','Poll post','An interactive poll asking followers what matters most when choosing cleaning products.']];
-$('#vk-g-posts').innerHTML=`<figure class="vk-post"><div class="m gif"><video src="img/vooki/toddler-gif.mp4" poster="img/vooki/toddler-gif-poster.webp" muted loop playsinline preload="none" aria-label="Toddler vs Vooki GIF"></video><span class="vk-badge">GIF</span></div><figcaption><b>Toddler vs Vooki</b><span>A relatable meme GIF: the toddler's wall art, the panicked parent, and Vooki to the rescue.</span></figcaption></figure>`+VK_STATICS.map(([k,t,d],i)=>`<figure class="vk-post"><button class="m" data-lb="v" data-i="${i}" aria-label="View ${t}"><img src="img/vooki/${k}.webp" alt="Vooki ${t}" loading="lazy"><span class="vk-badge">STATIC</span></button><figcaption><b>${t}</b><span>${d}</span></figcaption></figure>`).join('');
-{const v=$('#vk-g-posts video');new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&openPage===pages.vooki){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.35}).observe(v)}
+const VK_GIFS=[['toddler-gif','Toddler vs Vooki','A relatable meme GIF: the toddler\'s wall art, the panicked parent, and Vooki to the rescue.'],['dishes-gif','Dishes to the rescue','When dishes stack up like mountains, Vooki comes to the rescue: a quick, funny kitchen GIF.']];
+const VK_STATICS=[['toddler-spotlight','Product spotlight','Your toddler\'s safety, our priority: chemical-free, organic and eco-friendly cleaning.'],['poll-time','Poll post','An interactive poll asking followers what matters most when choosing cleaning products.'],['poll-space','Poll: choose your space','Where do you spend the most time cleaning? Home, restaurant, hotel or office.'],['quote','Quote of the day','"Cleanliness is next to happiness": a shareable quote that leads into the Vooki range.']];
+$('#vk-g-posts').innerHTML=VK_GIFS.map(([k,t,d])=>`<figure class="vk-post"><div class="m gif"><video src="img/vooki/${k}.mp4" poster="img/vooki/${k}-poster.webp" muted loop playsinline preload="none" aria-label="${t} GIF"></video><span class="vk-badge">GIF</span></div><figcaption><b>${t}</b><span>${d}</span></figcaption></figure>`).join('')+VK_STATICS.map(([k,t,d],i)=>`<figure class="vk-post"><button class="m" data-lb="v" data-i="${i}" aria-label="View ${t}"><img src="img/vooki/${k}.webp" alt="Vooki ${t}" loading="lazy"><span class="vk-badge">STATIC</span></button><figcaption><b>${t}</b><span>${d}</span></figcaption></figure>`).join('');
+{const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&openPage===pages.vooki){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.35});document.querySelectorAll('#vk-g-posts video').forEach(v=>io.observe(v))}
 let vkT=[];const vkClear=()=>{vkT.forEach(clearTimeout);vkT=[];document.querySelectorAll('#sp-vooki video').forEach(v=>v.pause())};
 const runVk=()=>{vkClear();const tr=$('#vk-track'),dots=[...$('#vk-dots').children],n=$('#vk-n'),h=$('#vk-heart'),lk=$('#vk-lk'),N=dots.length;
  const go=k=>{tr.style.transform=`translateX(${-k*100}%)`;dots.forEach((d,j)=>d.classList.toggle('on',j===k));n.textContent=`${k+1}/${N}`};
