@@ -42,6 +42,16 @@ function setup() {
   Logger.log('Emails left today: ' + MailApp.getRemainingDailyQuota());
 }
 
+/** Troubleshooting: run from the editor. Sends one template to you and adds a test row, showing any error in red. */
+function testSend() {
+  const t = TEMPLATES.avatar;
+  const file = DriveApp.getFolderById(CONFIG.FOLDER_ID).getFilesByName(t.file).next();
+  MailApp.sendEmail({ to: Session.getEffectiveUser().getEmail(), subject: 'Test: ' + t.name, name: CONFIG.SENDER_NAME,
+    htmlBody: emailHtml_('Test', t.name), attachments: [file.getBlob()] });
+  leadsSheet_().appendRow([new Date(), 'Test run', '', '', t.name, '', 'Test', 'editor']);
+  Logger.log('Test email sent and row added.');
+}
+
 /** Health check: open the web-app URL in a browser and you should see {"ok":true,"service":"templates"} */
 function doGet() { return json_({ ok: true, service: 'templates' }); }
 
