@@ -36,8 +36,7 @@ const HEADERS = ['Date', 'Name', 'Email', 'Phone', 'Template', 'Consent', 'Statu
 /** Run this once from the editor: it creates the Leads tab and asks for permissions. */
 function setup() {
   const sh = leadsSheet_();
-  const folder = DriveApp.getFolderById(CONFIG.FOLDER_ID);
-  const missing = Object.values(TEMPLATES).filter(t => !folder.getFilesByName(t.file).hasNext()).map(t => t.file);
+  const missing = Object.values(TEMPLATES).filter(t => !findTemplate_(t)).map(t => t.file);
   Logger.log(missing.length ? 'Missing files in the folder: ' + missing.join(', ') : 'All 4 template files found. Leads tab: ' + sh.getName());
   Logger.log('Emails left today: ' + MailApp.getRemainingDailyQuota());
 }
@@ -45,9 +44,8 @@ function setup() {
 /** Troubleshooting: run from the editor. Sends one template to you and adds a test row, showing any error in red. */
 function testSend() {
   const t = TEMPLATES.avatar;
-  const file = DriveApp.getFolderById(CONFIG.FOLDER_ID).getFilesByName(t.file).next();
   MailApp.sendEmail({ to: Session.getEffectiveUser().getEmail(), subject: 'Test: ' + t.name, name: CONFIG.SENDER_NAME,
-    htmlBody: emailHtml_('Test', t.name), attachments: [file.getBlob()] });
+    htmlBody: emailHtml_('Test', t.name), attachments: [templateBlob_(t)] });
   leadsSheet_().appendRow([new Date(), 'Test run', '', '', t.name, '', 'Test', 'editor']);
   Logger.log('Test email sent and row added.');
 }
@@ -78,9 +76,7 @@ function doPost(e) {
     if (MailApp.getRemainingDailyQuota() < (CONFIG.NOTIFY_ME ? 2 : 1))
       return json_({ ok: false, error: 'Downloads are paused for today. Please try again tomorrow, or message me on WhatsApp.' });
 
-    const files = DriveApp.getFolderById(CONFIG.FOLDER_ID).getFilesByName(t.file);
-    if (!files.hasNext()) throw new Error('File not found in Drive folder: ' + t.file);
-    const file = files.next();
+    const blob = templateBlob_(t);
 
     const first = name.split(/\s+/)[0];
     MailApp.sendEmail({
@@ -92,7 +88,7 @@ function doPost(e) {
             'Start with the "How to Use" tab, then look at the worked example before filling in your own.\n\n' +
             'If you want a hand applying it to your business, just reply to this email.\n\nJaswanth Duthulour\n' +
             'Certified AI and Digital Marketing Specialist, Dubai\n' + CONFIG.PORTFOLIO_URL,
-      attachments: [file.getBlob()],
+      attachments: [blob],
     });
 
     const lock = LockService.getScriptLock(); lock.waitLock(10000);
@@ -130,6 +126,26 @@ function emailHtml_(first, templateName) {
     '<p style="margin:24px 0 0;padding-top:18px;border-top:1px solid #ece6e0;color:' + mute + ';font-size:14px"><b style="color:' + ink + '">Jaswanth Duthulour</b><br>Certified AI and Digital Marketing Specialist, Dubai<br>' +
     'WhatsApp ' + CONFIG.WHATSAPP + ' · <a href="' + CONFIG.LINKEDIN + '" style="color:#c2410c">LinkedIn</a> · <a href="' + CONFIG.PORTFOLIO_URL + '" style="color:#c2410c">Portfolio</a></p>' +
     '</div></div><p style="text-align:center;color:#9aa3ad;font-size:12px;margin:16px 0 0">You received this because you asked for this template on my portfolio. Reply "remove" and I\'ll delete your details.</p></div>';
+}
+
+/** Finds a template in the Drive folder: the .xlsx itself, or a Google Sheet that Drive converted it into on upload. */
+function findTemplate_(t) {
+  const folder = DriveApp.getFolderById(CONFIG.FOLDER_ID);
+  for (const n of [t.file, t.file.replace(/\.xlsx$/i, '')]) {
+    const it = folder.getFilesByName(n);
+    if (it.hasNext()) return it.next();
+  }
+  return null;
+}
+
+/** The template as an Excel attachment. Converted Google Sheets are exported back to .xlsx. */
+function templateBlob_(t) {
+  const f = findTemplate_(t);
+  if (!f) throw new Error('File not found in Drive folder: ' + t.file);
+  if (f.getMimeType() !== MimeType.GOOGLE_SHEETS) return f.getBlob().setName(t.file);
+  const r = UrlFetchApp.fetch('https://docs.google.com/spreadsheets/d/' + f.getId() + '/export?format=xlsx',
+    { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() } });
+  return r.getBlob().setName(t.file);
 }
 
 function leadsSheet_() {
