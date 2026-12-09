@@ -86,7 +86,7 @@ a{color:inherit}
 .links a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 13px;border-radius:999px;color:var(--mute);transition:color var(--dur-fast) ease,background-color var(--dur-fast) ease}
 .links a:hover,.links a.on{color:var(--red);background:rgba(196,37,2,.08)}
 .nav .btn{min-height:44px;padding:0 18px;background:var(--deep);color:#fff}
-.nav .btn.cvb{background:#fff;color:var(--ink);border:1px solid var(--line);gap:6px;padding:0 16px;margin-inline-start:-10px}.nav .btn.cvb:hover{color:var(--red);border-color:var(--chipline)}
+
 .prog{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--hot);transform-origin:0 50%;transform:scaleX(0)}
 @media(max-width:1320px){.links a{padding:10px 9px;font-size:14.5px}}
 .mbtn{display:none;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
@@ -98,8 +98,8 @@ a{color:inherit}
 .mnav a:hover,.mnav a:focus-visible{background:var(--warm);color:var(--red)}
 @media(max-width:1440px){.links a{padding:10px 9px;font-size:14.5px}.links{gap:0}}
 .logo,.links a{flex:none}
-@media(max-width:1360px){.nav .btn.cvb{display:none}}
-@media(max-width:1260px){.links{display:none}.mbtn{display:grid;margin-inline-start:auto}.nav{gap:10px}.nav .btn.cvb{display:none}}
+
+@media(max-width:1260px){.links{display:none}.mbtn{display:grid;margin-inline-start:auto}.nav{gap:10px}}
 .mnav a.cv{display:flex;align-items:center;gap:8px;margin-top:4px;border-top:1px solid var(--line);border-radius:0 0 14px 14px;color:var(--red)}
 @media(max-width:480px){.nav{padding:6px 6px 6px 14px;gap:6px}.logo{font-size:13px;gap:7px}.logo i{width:8px;height:8px}.nav .btn{padding:0 14px;font-size:14px;min-height:40px}.mbtn{width:40px;height:40px}}
 .logo .ls{display:none}@media(max-width:420px){.logo .ln{display:none}.logo .ls{display:inline}}
@@ -933,7 +933,6 @@ footer .ico{width:42px;height:42px}
       <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#toolkit">Toolkit</a><a href="#work">Work</a><a href="#templates">Templates</a><a href="#brands">Brands</a><a href="#journey">Journey</a><a href="#credentials">Credentials</a>
     </div>
     <button class="mbtn" id="mbtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <a class="btn cvb" href="cv/Jaswanth_Duthulour_Resume.pdf" download><svg width="16" height="16"><use href="#i-dl"/></svg>CV</a>
     <a class="btn mag" href="#contact">Contact</a>
     <div class="prog" id="prog"></div>
   </nav>

@@ -10,7 +10,7 @@ The owner supplies content section by section (text, logos, creatives, videos, d
 
 - One self-contained page: `index.html` (HTML + CSS + JS inline, no build step, no framework, no npm).
 - Assets in `img/`. `.nojekyll` keeps GitHub Pages from processing files.
-- CV: `cv/Jaswanth_Duthulour_Resume.pdf`, linked from the hero, nav (CV button, desktop), mobile menu and Contact. To update the CV, replace that file with the same name.
+- CV: `cv/Jaswanth_Duthulour_Resume.pdf`, linked from the hero, mobile menu and Contact. To update the CV, replace that file with the same name.
 - Fonts: Syne (headings) and Manrope (body) from Google Fonts.
 - To preview locally: `python3 -m http.server 8000`, then open http://localhost:8000
 
