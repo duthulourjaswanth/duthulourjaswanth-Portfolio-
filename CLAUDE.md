@@ -17,7 +17,7 @@ The owner supplies content section by section (text, logos, creatives, videos, d
 ## Layout of index.html
 
 Home sections (in order): hero `#top`, `#about`, `#expertise` (What I do), `#toolkit`, `#work` (Selected work),
-`#brands` (Products and logo work + Websites I've built), `#journey`, `#credentials`, `#contact`.
+`#templates` (Free marketing templates), `#brands` (Products and logo work + Websites I've built), `#journey`, `#credentials`, `#contact`.
 
 Project subpages are full-screen overlays (`<div class="subpage" id="sp-NAME">`) opened by URL hash (`#modernfood`):
 `findxpand`, `reachxpand`, `personaxpand`, `modernfood`, `vooki`, `insquad`, `lamsa`, `nfta`, `design`.
@@ -37,6 +37,7 @@ Routing lives in `const pages={...}` and `route()`. Each page can have a `runXx(
 | Modern Food videos | `MF_VIDEOS` — `[file-stem, title, length, aspect]`, files in `img/mf/video/` (`stem.mp4` + `stem-poster.webp`) |
 | Modern Food Facebook dashboard | `#mf-results` markup + `FB_DAILY` (daily views in thousands, traced from Meta Business Suite) |
 | Vooki GIF/static posts | `VK_GIFS` (looping MP4s) + `VK_STATICS` → `#vk-g-posts` |
+| Free templates (cards + details window) | `TEMPLATES` (art in `TPL_ART`); sign-ups go to `TPL_API`, a Google Apps Script web app — code and setup in `templates-backend/`. The .xlsx files live in the owner's Google Drive, not in this repo. |
 | Vooki videos (Vooki page + Design page) | `VK_VIDEOS` — `[file-stem, title, length, aspect]`, files in `img/vooki/video/` |
 
 Lightbox: any element with `data-lb="<type>" data-i="<index>"` opens `#lb`; add new types in the delegated click handler (search `data-lb`).
