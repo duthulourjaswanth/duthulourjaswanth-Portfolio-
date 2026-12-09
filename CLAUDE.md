@@ -48,6 +48,7 @@ Lightbox: any element with `data-lb="<type>" data-i="<index>"` opens `#lb`; add 
 - **Video:** H.264 MP4, `-movflags +faststart`, 720p (`scale=1280:-2`, `-preset veryfast -crf 24`), poster frame as WebP. GIF-style clips: `muted loop playsinline`, play when in view.
 - **Copy:** plain, specific, first person; no made-up stats. Use the real logo of every tool/brand (Iconify `logos`, simple-icons, devicon).
 - **Mobile (≤640px):** grids listed in `RAILS` become horizontal swipe rails with dot indicators; What I do is an accordion; About has Read more; Journey steps clamp to 3 lines. When adding a new card grid, add its selector to `RAILS` so it stays short on phones.
+- **Design tokens (from Meta's Astryx foundations):** spacing `--sp-1..12` (4px grid), radius `--r-inner` 8 / `--r-el` 14 / `--r-ct` 22 / `--r-page` 28 / `--r-full`, shadows `--sh-1..3`, motion `--dur-fast` 175ms / `--dur-med` 410ms with `--ease-std`, focus ring `--focus`. Use these instead of new one-off values.
 - **Animations** respect `prefers-reduced-motion` via the `reduce` flag.
 - Test at 1366×900 and 390×844 (Playwright works well) before pushing.
 
