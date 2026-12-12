@@ -35,6 +35,7 @@ Routing lives in `const pages={...}` and `route()`. Each page can have a `runXx(
 | Design page | `DESIGN = {statics, carousels, profiles}` (formats in comments next to it) |
 | Modern Food creatives | `MF_ADS`, `MF_SHOTS` (files `img/mf/mfNN-s.webp` thumb + `-l.webp` large) |
 | Modern Food videos | `MF_VIDEOS` — `[file-stem, title, length, aspect]`, files in `img/mf/video/` (`stem.mp4` + `stem-poster.webp`) |
+| Modern Food SEO files (download cards) | `MF_DOCS` — `[file, label, title, description, chips, size]`, files in `docs/modernfood/` |
 | Modern Food Facebook dashboard | `#mf-results` markup + `FB_DAILY` (daily views in thousands, traced from Meta Business Suite) |
 | Vooki GIF/static posts | `VK_GIFS` (looping MP4s) + `VK_STATICS` → `#vk-g-posts` |
 | Free templates (cards + details window) | `TEMPLATES` (art in `TPL_ART`); sign-ups go to `TPL_API`, a Google Apps Script web app — code and setup in `templates-backend/`. The .xlsx files live in the owner's Google Drive, not in this repo. |
