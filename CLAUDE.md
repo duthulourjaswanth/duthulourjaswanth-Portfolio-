@@ -20,7 +20,7 @@ Home sections (in order): hero `#top`, `#about`, `#expertise` (What I do), `#too
 `#templates` (Free marketing templates), `#brands` (Products and logo work + Websites I've built), `#journey`, `#credentials`, `#contact`.
 
 Project subpages are full-screen overlays (`<div class="subpage" id="sp-NAME">`) opened by URL hash (`#modernfood`):
-`findxpand`, `reachxpand`, `personaxpand`, `modernfood`, `vooki`, `insquad`, `lamsa`, `nfta`, `design`.
+`findxpand`, `reachxpand`, `personaxpand`, `modernfood`, `vooki`, `insquad`, `lamsa`, `nfta`, `design`, `affiliate`.
 Routing lives in `const pages={...}` and `route()`. Each page can have a `runXx()` animation starter and an `xxClear()` stopper — register both in `route()` and in the clear list when adding a page.
 
 ## Content lives in JS data arrays (edit these, not the markup)
@@ -39,6 +39,7 @@ Routing lives in `const pages={...}` and `route()`. Each page can have a `runXx(
 | Modern Food Facebook dashboard | `#mf-results` markup + `FB_DAILY` (daily views in thousands, traced from Meta Business Suite) |
 | Vooki GIF/static posts | `VK_GIFS` (looping MP4s) + `VK_STATICS` → `#vk-g-posts` |
 | Free templates (cards + details window) | `TEMPLATES` (art in `TPL_ART`); sign-ups go to `TPL_API`, a Google Apps Script web app — code and setup in `templates-backend/`. The .xlsx files live in the owner's Google Drive, not in this repo. |
+| Nextoria affiliate page (`#affiliate`) | `AF_SHOTS` — `[file-stem, title, caption]`, files in `img/affiliate/` (`-s`/`-l.webp`, Affiliate ID and colleague names masked); rule cards in `#af-rules`; policy in `docs/nextoria/`. Partner portal https://affiliate.nextoria.ae/ , admin https://affiliate.nextoria.ae/admin |
 | Vooki videos (Vooki page + Design page) | `VK_VIDEOS` — `[file-stem, title, length, aspect]`, files in `img/vooki/video/` |
 
 Lightbox: any element with `data-lb="<type>" data-i="<index>"` opens `#lb`; add new types in the delegated click handler (search `data-lb`).
