@@ -27,7 +27,7 @@ Routing lives in `const pages={...}` and `route()`. Each page can have a `runXx(
 
 | What | Array / object |
 |---|---|
-| What I do | `services` |
+| What I do | `services` — `[title, description, [[link label, #hash], ...]]` (the "See it:" links) |
 | Toolkit | `kits` |
 | Brand / product cards | `brandLogos` — `[key, name, bg, description, pageHash, tag, industry, imgSrc?, fit?]` |
 | Journey timeline | `journey` (logos in `JLOGO`) |
