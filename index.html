@@ -943,6 +943,16 @@ footer .ico{width:42px;height:42px}
  .tp-body{padding:var(--sp-5)}.tp-trust{margin:var(--sp-4) 0 var(--sp-6)}}
 @media(prefers-reduced-motion:reduce){.tpd[open]{animation:none}}
 </style>
+<!-- Visitor analytics (Google Analytics 4). Paste the Measurement ID below; empty = off. Not loaded on localhost. -->
+<script>
+window.GA_ID='';
+window.track=function(){};
+if(/^G-[A-Z0-9]+$/.test(GA_ID)&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){
+ var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
+ window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA_ID);
+ window.track=function(n,p){gtag('event',n,p||{})};
+}
+</script>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i class="a"></i><i class="b"></i></div>
@@ -1898,6 +1908,12 @@ footer .ico{width:42px;height:42px}
 </div>
 
 <script>
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+ if(/\.pdf$/i.test(h)&&/cv\//.test(h))track('cv_download',{link_text:a.textContent.trim()});
+ const m=/^mailto:/.test(h)?'email':/^tel:/.test(h)?'call':/wa\.me/.test(h)?'whatsapp':/linkedin\.com/.test(h)?'linkedin':'';
+ if(m)track('contact_click',{method:m})},true);
+</script>
+<script>
 
 /* ---------- Free marketing templates ----------
    TPL_API: the Google Apps Script web-app URL (see backend/README.md).
@@ -1979,7 +1995,7 @@ const TEMPLATES=[
   if(!TPL_API){location.href='mailto:duthulourjaswanth@gmail.com?subject='+encodeURIComponent('Template request: '+t.name)+'&body='+encodeURIComponent(`Hi Jaswanth,\n\nPlease send me the "${t.name}".\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\n`);m.textContent='Your email app has opened with the request. Press Send and I\u2019ll email the template to you.';return}
   btn.disabled=true;btn.textContent='Sending…';
   try{const r=await fetch(TPL_API,{method:'POST',body:JSON.stringify({name,email,phone,template:t.id,consent:true,page:location.href.split('#')[0]})});const j=await r.json();
-   if(j.ok)done(email,t);else throw new Error(j.error||'failed')}
+   if(j.ok){track('generate_lead',{template:t.id});done(email,t)}else throw new Error(j.error||'failed')}
   catch(err){btn.disabled=false;btn.textContent='Email me the template';m.className='tpd-msg bad';m.textContent=(err.message&&err.message!=='failed'&&!/fetch|JSON/i.test(err.message))?err.message:'Something went wrong. Please try again, or message me on WhatsApp at +971 58 308 6108.'}}
  function done(email,t){fw.innerHTML=`<div class="tpd-done"><div class="ok">${'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'}</div><h3>Check your inbox</h3><p>I've sent the <b>${t.name}</b> to <b>${esc(email)}</b>. If it isn't there in a couple of minutes, check your Promotions or Spam folder.</p><button class="btn pri" type="button" data-tpclose>Browse more templates</button></div>`;fw.querySelector('.btn').focus()}
 }
@@ -2332,10 +2348,10 @@ const runDz=()=>{const bd=$('#dz-board');dzClear();if(reduce){bd.className='dz-b
  const cycle=(alt)=>{if(!openPage)return;bd.className='dz-board'+(alt?' alt':'');['s1','s2','s3','s4'].forEach((c,i)=>dzT.push(setTimeout(()=>bd.classList.add(c),400+i*650)));dzT.push(setTimeout(()=>cycle(!alt),5200))};cycle(false)};
 const pages={findxpand:$('#sp-findxpand'),reachxpand:$('#sp-reachxpand'),personaxpand:$('#sp-personaxpand'),modernfood:$('#sp-modernfood'),insquad:$('#sp-insquad'),lamsa:$('#sp-lamsa'),nfta:$('#sp-nfta'),design:$('#sp-design'),vooki:$('#sp-vooki'),affiliate:$('#sp-affiliate')};let openPage=null,lastY=0;
 const route=()=>{const h=location.hash.slice(1),pg=pages[h];
- if(pg&&openPage!==pg){lastY=scrollY;pg.hidden=false;pg.scrollTop=0;document.body.style.overflow='hidden';requestAnimationFrame(()=>requestAnimationFrame(()=>pg.classList.add('open')));openPage=pg;fitAll();if(h==='findxpand')runMock();if(h==='reachxpand')runRxHero();if(h==='personaxpand')runPx();if(h==='modernfood')runMf();if(h==='insquad')runIq();if(h==='lamsa')runLm();if(h==='nfta')runNf();if(h==='design')runDz();if(h==='vooki')runVk();pg.querySelector('[data-close]').focus({preventScroll:true})}
+ if(pg&&openPage!==pg){lastY=scrollY;pg.hidden=false;pg.scrollTop=0;document.body.style.overflow='hidden';requestAnimationFrame(()=>requestAnimationFrame(()=>pg.classList.add('open')));openPage=pg;fitAll();if(routed)track('page_view',{page_title:(pg.querySelector('h1')||{}).textContent+' | Jaswanth Duthulour',page_location:location.href});if(h==='findxpand')runMock();if(h==='reachxpand')runRxHero();if(h==='personaxpand')runPx();if(h==='modernfood')runMf();if(h==='insquad')runIq();if(h==='lamsa')runLm();if(h==='nfta')runNf();if(h==='design')runDz();if(h==='vooki')runVk();pg.querySelector('[data-close]').focus({preventScroll:true})}
  else if(!pg&&openPage){const p=openPage;openPage=null;p.querySelectorAll('video').forEach(v=>v.pause());p.classList.remove('open');document.body.style.overflow='';clearInterval(fxTimer);setTimeout(()=>{p.hidden=true},reduce?0:800);const t=h&&document.getElementById(h);if(t)t.scrollIntoView({behavior:'auto'})}};
 document.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',e=>{const r=a.getBoundingClientRect(),pg=pages[a.dataset.open];pg.style.setProperty('--cx',r.left+r.width/2+'px');pg.style.setProperty('--cy',r.top+r.height/2+'px')}));
-addEventListener('hashchange',route);addEventListener('keydown',e=>{if(e.key==='Escape'&&openPage){const c=openPage.querySelector('[data-close]');location.hash=c?c.getAttribute('href').slice(1):'brands'}});route();
+let routed=0;addEventListener('hashchange',()=>{routed=1;route()});addEventListener('keydown',e=>{if(e.key==='Escape'&&openPage){const c=openPage.querySelector('[data-close]');location.hash=c?c.getAttribute('href').slice(1):'brands'}});route();
 const journey=[
  ['Jul 2026 – Dec 2026','Marketing Specialist, Nextoria Information Technology, Dubai','AI-driven Google and Meta ads for 8 brands, an affiliate program across 4 SaaS platforms, product roadmap input, SEO for PersonaXpand and Findxpand, social calendars for every Nextoria brand, FMCG lead, awareness and social campaigns for Modern Food including its Food Africa event (5,000 cans of chips sold), and a seminar on marketing for start-ups at the in5 incubator.','nextoria'],
  ['Jan 2025 – Nov 2025','Digital Marketing Executive, Vaishno Ventures, Hyderabad','Google and Meta Ads for premium real estate with AED 22,000–31,000 monthly spend and 500–700 qualified leads a month, 20–50% organic traffic growth, and 25+ influencer partnerships.','vaishno'],
