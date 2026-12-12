@@ -947,7 +947,9 @@ footer .ico{width:42px;height:42px}
 <script>
 window.GA_ID='G-HWDKZ6N750';
 window.track=function(){};
-if(/^G-[A-Z0-9]+$/.test(GA_ID)&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){
+/* Owner opt-out: open the site once with ?notrack on each device/browser to stop counting it; ?track turns it back on */
+try{var q=location.search;if(/[?&]notrack\b/.test(q)){localStorage.setItem('ga-off','1');alert('Done: visits from this browser are no longer counted in Google Analytics.')}if(/[?&]track\b/.test(q))localStorage.removeItem('ga-off');window.GA_OFF=localStorage.getItem('ga-off')==='1'}catch(e){}
+if(!window.GA_OFF&&/^G-[A-Z0-9]+$/.test(GA_ID)&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){
  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA_ID);
  window.track=function(n,p){gtag('event',n,p||{})};

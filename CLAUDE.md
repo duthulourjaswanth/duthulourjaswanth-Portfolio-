@@ -12,7 +12,7 @@ The owner supplies content section by section (text, logos, creatives, videos, d
 - Assets in `img/`. `.nojekyll` keeps GitHub Pages from processing files.
 - CV: `cv/Jaswanth_Duthulour_Resume.pdf`, linked from the hero, mobile menu and Contact. To update the CV, replace that file with the same name.
 - Fonts: Syne (headings) and Manrope (body) from Google Fonts.
-- Analytics: Google Analytics 4, loaded in `<head>` only when `window.GA_ID` holds a Measurement ID (empty = off; never loads on localhost). Custom events via `track(name, params)`: `page_view` for each subpage opened by hash, `cv_download`, `contact_click` (email / call / whatsapp / linkedin), `generate_lead` (template sign-up). File downloads and outbound clicks come from GA4 enhanced measurement.
+- Analytics: Google Analytics 4, loaded in `<head>` only when `window.GA_ID` holds a Measurement ID (empty = off; never loads on localhost). Custom events via `track(name, params)`: `page_view` for each subpage opened by hash, `cv_download`, `contact_click` (email / call / whatsapp / linkedin), `generate_lead` (template sign-up). File downloads and outbound clicks come from GA4 enhanced measurement. Owner opt-out: `?notrack` stores `ga-off` in localStorage so that browser never loads GA; `?track` undoes it.
 - To preview locally: `python3 -m http.server 8000`, then open http://localhost:8000
 
 ## Layout of index.html
